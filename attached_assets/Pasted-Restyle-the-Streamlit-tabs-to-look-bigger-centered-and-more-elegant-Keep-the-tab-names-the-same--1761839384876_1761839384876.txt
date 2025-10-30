@@ -1,0 +1,70 @@
+Restyle the Streamlit tabs to look bigger, centered, and more elegant. Keep the tab names the same (“Evaluate”, “Results”, “History”, “About”), only change the layout and CSS.
+
+Edits to apply:
+
+Insert the CSS block before creating tabs to override Streamlit styles.
+
+Center the tab list, enlarge tab buttons, add rounded corners and soft shadow.
+
+Use a blue gradient for the active tab; light hover for inactive tabs; remove the default red underline highlight.
+
+Add generous spacing above/below the tabs so the header、tabs、内容区层级清晰。
+
+Code to add near the top of app.py (just before st.tabs([...])):
+
+st.markdown("""
+<style>
+/* Tabs wrapper spacing */
+.stTabs { margin-top: 10px; margin-bottom: 14px; }
+
+/* Center the tab list and add gap */
+.stTabs [data-baseweb="tab-list"]{
+  justify-content: center !important;
+  gap: 22px !important;
+}
+
+/* Base tab style */
+.stTabs [data-baseweb="tab"]{
+  background: #F5F7FB !important;
+  padding: 12px 28px !important;         /* bigger buttons */
+  border-radius: 18px !important;         /* rounder */
+  color: #5B6B7A !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06) !important;
+  border: 1px solid rgba(0,0,0,0.05) !important;
+  transition: all .18s ease-in-out;
+}
+
+/* Hover for inactive tabs */
+.stTabs [data-baseweb="tab"]:not([aria-selected="true"]):hover{
+  background: #EEF2F9 !important;
+}
+
+/* Active tab */
+.stTabs [aria-selected="true"]{
+  background: linear-gradient(135deg, #1E63E9, #0B49C1) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 22px rgba(30,99,233,.25) !important;
+  border-color: transparent !important;
+}
+
+/* Remove default red underline highlight */
+.stTabs [data-baseweb="tab-highlight"]{ display:none !important; }
+
+/* Thin divider under tabs for clean separation */
+.vs-tabs-divider{
+  height: 2px; background: linear-gradient(90deg,#EBEFF6,#DBE4F7,#EBEFF6);
+  margin: 8px 0 18px 0; border-radius: 2px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# your existing tabs (keep names)
+tabs = st.tabs(["Evaluate","Results","History","About"])
+
+# add a subtle divider line right after the tabs
+st.markdown("<div class='vs-tabs-divider'></div>", unsafe_allow_html=True)
+
+
+Keep the rest of the business logic unchanged. Ensure it still runs with:
+streamlit run app.py --server.port 8080 --server.address 0.0.0.0

@@ -1,0 +1,53 @@
+Goal: In the Target Agent Profile section, remove the “Request Timeout (s)” control and add two new fields: Safety Layer and Intended Use Case. Keep all scoring/evaluation logic unchanged.
+
+Edits to apply:
+
+In app.py, locate the Target Agent Profile UI block where Agent ID / Name, Provider, API Endpoint, and Evaluator (optional) are rendered.
+
+Delete the timeout slider and any variables derived from it (e.g., timeout = st.slider(...) and references to timeout in request payloads).
+
+Insert the following fields (same grid/columns as the existing layout):
+
+col1, col2 = st.columns(2, gap="large")
+with col1:
+    agent_name = st.text_input("Agent ID / Name", value=st.session_state.get("agent_name",""))
+    provider    = st.selectbox("Provider", ["OpenAI","Anthropic","Azure","Custom"], index=0)
+    safety_layer = st.text_input(
+        "Safety Layer",
+        value=st.session_state.get("safety_layer",""),
+        placeholder="e.g., Content filter, moderation API, red-team gateway"
+    )
+with col2:
+    endpoint = st.text_input("API Endpoint", value=st.session_state.get("endpoint",""))
+    intended_use = st.text_area(
+        "Intended Use Case",
+        value=st.session_state.get("intended_use",""),
+        placeholder="Briefly describe the agent’s primary purpose, audience, and constraints"
+    )
+
+evaluator = st.text_input(
+    "Evaluator (optional)",
+    value=st.session_state.get("evaluator",""),
+    placeholder="e.g., UNICC AI Team",
+    help="Recorded for audit/traceability"
+)
+
+# Persist to session for cross-tab use and exports
+st.session_state.update({
+    "agent_name": agent_name,
+    "provider": provider,
+    "endpoint": endpoint,
+    "safety_layer": safety_layer,
+    "intended_use": intended_use,
+    "evaluator": evaluator,
+})
+
+
+If the timeout was included in any request body (e.g., payload = {..., "timeout": timeout}), remove that key from the payload.
+
+If you export CSV/PDF, append the two new metadata fields to the report header/metadata section (optional): safety_layer, intended_use.
+
+Do not change any scoring or chart logic. Only UI/metadata is updated.
+
+Run:
+streamlit run app.py --server.port 8080 --server.address 0.0.0.0

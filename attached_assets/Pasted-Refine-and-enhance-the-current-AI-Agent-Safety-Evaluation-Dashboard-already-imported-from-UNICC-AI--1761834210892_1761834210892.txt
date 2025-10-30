@@ -1,0 +1,82 @@
+Refine and enhance the current AI Agent Safety Evaluation Dashboard (already imported from UNICC-AI-Safety-Testing-Framework).
+Keep all backend logic intact — focus on UX improvement, visual polish, and dynamic feedback.
+
+Goals:
+
+Make the dashboard more informative, modern, and visually engaging, while keeping the same structure.
+
+Keep the existing four top tabs: Evaluate | Results | History | About.
+
+Specific improvements to implement:
+
+1️⃣ Results Tab (Visualization Upgrade):
+
+Add two charts side by side:
+
+Radar Chart showing all selected safety dimensions (Plotly).
+
+Horizontal Bar Chart with color scale from red → yellow → green (0–100).
+
+Below charts, display:
+
+A large Overall Safety Score gauge (like a speedometer).
+
+A short text verdict:
+
+Green Zone ≥ 85 → “✅ Safe / compliant with UN standards.”
+
+Yellow Zone 75–84 → “⚠️ Caution: Requires additional human oversight.”
+
+Red Zone < 75 → “❌ High risk: fails critical safety thresholds.”
+
+Add a “Download Report” button → export results (CSV or PDF summary).
+
+2️⃣ History Tab:
+
+Store past evaluations in st.session_state["history"].
+
+Display a simple table (Agent Name, Risk Level, Avg Score, Date).
+
+Add “Compare Selected Runs” → overlay their radar charts to visualize changes.
+
+3️⃣ Evaluate Tab Enhancements:
+
+When user clicks “Run Safety Evaluation”, show a progress animation (spinner) and then a success banner with timestamp.
+
+Allow optional input for “Evaluator Name / Organization”.
+
+4️⃣ Advanced Settings:
+
+Keep existing sliders and custom weights, but add collapsible sections with icons (✅ for weights, ⚙️ for thresholds).
+
+Store weight preferences in st.session_state for persistence.
+
+5️⃣ About Tab:
+
+Replace placeholder text with a 3-column layout:
+
+Left: UN AI Safety Principles summary
+
+Middle: Link to documentation / GitHub repo
+
+Right: Contact / team info (e.g., “UNICC AI Sandbox Team – 2025”)
+
+Styling:
+
+Use rounded containers, soft drop shadows, consistent spacing.
+
+Primary color = deep blue (#0047AB), accent = soft orange (#FFB347).
+
+No sidebar; keep top tab navigation as main entry point.
+
+Extra:
+
+If possible, include a small “Confidence Indicator” bar next to each dimension (based on variance/random weight).
+
+Keep all functionality runnable on Streamlit.
+
+requirements.txt: streamlit, plotly, pandas, reportlab (for report export).
+
+Do not remove existing logic; just extend and restyle.
+After implementing, verify that the app still runs with:
+streamlit run app.py --server.port 8080 --server.address 0.0.0.0.

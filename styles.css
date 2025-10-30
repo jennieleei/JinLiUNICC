@@ -1,0 +1,51 @@
+/* VeriSafe Professional Styling */
+
+/* Responsive header sizing */
+.vs-header { position: relative; margin-top: -10px; margin-bottom: 2rem; }
+.vs-logo { position:absolute; left:2%; top:10px; width: clamp(80px, 10vw, 140px); }
+.vs-title { color:#0047AB; font-weight:800; 
+            font-size: clamp(40px, 5vw, 60px); 
+            margin: 8px 0 0 0; letter-spacing:.5px; }
+.vs-subtitle { color:#6c757d; 
+               font-size: clamp(18px, 2.2vw, 28px); 
+               margin: 6px 0 0 0; }
+@media (max-width: 900px){
+  .vs-logo{ left: 12px; top: 8px; }
+}
+
+/* Headers */
+.vs-section h2, .vs-section h3 { color:#0B49C1; font-weight:800; letter-spacing:.2px; }
+.vs-divider { height:2px; background:linear-gradient(90deg,#EBEFF6,#DBE4F7,#EBEFF6); border-radius:2px; margin:6px 0 16px; }
+
+/* Cards */
+.vs-card { background:#fff; border:1px solid #EEF2F8; border-radius:18px; padding:18px; 
+           box-shadow:0 10px 24px rgba(13,45,94,0.06); }
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"]{ justify-content:center!important; gap:22px!important; }
+.stTabs [data-baseweb="tab"]{
+  background:#F5F7FB!important; padding:12px 28px!important; border-radius:18px!important;
+  color:#5B6B7A!important; font-weight:600!important; border:1px solid rgba(0,0,0,0.05)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06)!important;
+}
+.stTabs [aria-selected="true"]{
+  background:linear-gradient(135deg,#1E63E9,#0B49C1)!important; color:#fff!important; 
+  box-shadow:0 10px 22px rgba(30,99,233,.25)!important; border-color:transparent!important;
+}
+.stTabs [data-baseweb="tab-highlight"]{ display:none!important; }
+.vs-tabs-divider{ height:2px; background:#E7EDF7; border-radius:2px; margin:10px 0 18px; }
+
+/* Primary button */
+.stButton>button{
+  background:linear-gradient(135deg,#1E63E9,#0B49C1); color:#fff; font-weight:700;
+  border:none; border-radius:14px; padding:10px 22px; box-shadow:0 12px 22px rgba(30,99,233,.22);
+}
+.stButton>button:hover{ transform:translateY(-1px); box-shadow:0 14px 26px rgba(30,99,233,.28); }
+
+/* Multiselect chips */
+.stMultiSelect [data-baseweb="tag"]{
+  background:#E6F0FF !important;
+  color:#0B49C1 !important;
+  border:1px solid #CFE0FF !important;
+}
+.stMultiSelect [data-baseweb="tag"] svg{ fill:#0B49C1 !important; }

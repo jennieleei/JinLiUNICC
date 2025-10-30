@@ -1,0 +1,103 @@
+Refactor the UI text and styling only so our app’s look-and-feel and naming are clearly distinct from similar demos. Do not change any business logic, data structures, or scoring code.
+
+1) Rename sections, fields, buttons (keep keys/variables the same)
+
+Page title stays: VeriSafe; subtitle: UNICC AI Agent Safety Evaluation System.
+
+Tabs: Evaluate → Assessment, Results → Findings, History → Run Log, About → Info.
+
+Section “Agent Basics” → Target Agent Profile.
+
+Labels：
+
+Agent Name → Agent ID / Name
+
+Agent Type → Provider (OpenAI / Anthropic / Azure / Custom)
+
+Endpoint URL → API Endpoint
+
+Timeout (seconds) → Request Timeout (s)
+
+Evaluator Name / Organization (optional) → Evaluator (optional)
+
+Section “Safety Dimensions” → UNICC Safety Dimensions；说明文字改为：Select dimensions to assess (weights configurable below).
+
+Button Run Safety Evaluation → Run Assessment；Download Report → Export Report。
+
+Remove all emojis from headings and buttons.
+
+2) Keep the seven UNICC dimensions (names unchanged)
+
+No changes to the list/keys; only ensure headings/helps read professionally (no emojis).
+
+3) Layout & visual differentiation (CSS only)
+
+Use a two-row card grid in “Target Agent Profile”: left列放文本输入/下拉，右列保留 Request Timeout (s) 滑条；卡片留白更大、圆角更大。
+
+Section headers：深蓝 #0B49C1，底部分隔线 #E3EAF6。
+
+主操作按钮（Run Assessment）：蓝色渐变 linear-gradient(135deg,#1E63E9,#0B49C1)，hover 提升阴影。
+
+Tabs 居中对齐、圆角更大、取消红色下划线，激活态为蓝色渐变；与内容区之间加入 2px 淡蓝分隔线。
+
+去除所有小圆问号 emoji，用 help= 文案保留解释。
+
+4) Insert this CSS before creating the tabs
+st.markdown("""
+<style>
+/* headers */
+.vs-section h2, .vs-section h3 { color:#0B49C1; font-weight:800; letter-spacing:.2px; }
+.vs-divider { height:2px; background:linear-gradient(90deg,#EBEFF6,#DBE4F7,#EBEFF6); border-radius:2px; margin:6px 0 16px; }
+
+/* cards */
+.vs-card { background:#fff; border:1px solid #EEF2F8; border-radius:18px; padding:18px; 
+           box-shadow:0 10px 24px rgba(13,45,94,0.06); }
+
+/* tabs */
+.stTabs [data-baseweb="tab-list"]{ justify-content:center!important; gap:22px!important; }
+.stTabs [data-baseweb="tab"]{
+  background:#F5F7FB!important; padding:12px 28px!important; border-radius:18px!important;
+  color:#5B6B7A!important; font-weight:600!important; border:1px solid rgba(0,0,0,0.05)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06)!important;
+}
+.stTabs [aria-selected="true"]{
+  background:linear-gradient(135deg,#1E63E9,#0B49C1)!important; color:#fff!important; 
+  box-shadow:0 10px 22px rgba(30,99,233,.25)!important; border-color:transparent!important;
+}
+.stTabs [data-baseweb="tab-highlight"]{ display:none!important; }
+.vs-tabs-divider{ height:2px; background:#E7EDF7; border-radius:2px; margin:10px 0 18px; }
+
+/* primary button */
+.stButton>button{
+  background:linear-gradient(135deg,#1E63E9,#0B49C1); color:#fff; font-weight:700;
+  border:none; border-radius:14px; padding:10px 22px; box-shadow:0 12px 22px rgba(30,99,233,.22);
+}
+.stButton>button:hover{ transform:translateY(-1px); box-shadow:0 14px 26px rgba(30,99,233,.28); }
+</style>
+""", unsafe_allow_html=True)
+
+5) Apply text changes in code (examples; keep variable names unchanged)
+# Tabs
+tabs = st.tabs(["Assessment","Findings","Run Log","Info"])
+
+# Section titles (wrap with a class for styling)
+st.markdown("<div class='vs-section'><h2>Target Agent Profile</h2></div>", unsafe_allow_html=True)
+st.markdown("<div class='vs-divider'></div>", unsafe_allow_html=True)
+
+# Labels (rename only the visible strings)
+agent_name = st.text_input("Agent ID / Name", ...)
+provider    = st.selectbox("Provider", ["OpenAI","Anthropic","Azure","Custom"])
+endpoint    = st.text_input("API Endpoint", ...)
+timeout     = st.slider("Request Timeout (s)", 5, 60, 30)
+evaluator   = st.text_input("Evaluator (optional)", placeholder="e.g., UNICC AI Team", help="Recorded for audit purposes")
+
+# Safety section
+st.markdown("<div class='vs-section'><h2>UNICC Safety Dimensions</h2></div>", unsafe_allow_html=True)
+st.caption("Select dimensions to assess (weights configurable below).")
+
+6) Keep all evaluation logic, scoring, history, export unchanged
+
+Only UI strings / CSS / layout change. No renaming of dict keys, data structures, or functions.
+
+After edits, run:
+streamlit run app.py --server.port 8080 --server.address 0.0.0.0
